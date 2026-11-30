@@ -6,8 +6,8 @@ const pool = require('../Config/database');
 async function listarTodos() {
   const result = await pool.query(`
     SELECT *
-    FROM BUSCA
-    ORDER BY ano DESC, id_questao
+    FROM "BUSCA"
+    ORDER BY ano DESC, id_q
   `);
 
   return result.rows;
@@ -19,8 +19,8 @@ async function listarTodos() {
 async function buscarPorId(id) {
   const result = await pool.query(`
     SELECT *
-    FROM BUSCA
-    WHERE id_questao = $1
+    FROM "BUSCA"
+    WHERE id_q = $1
   `, [id]);
 
   return result.rows[0];
@@ -32,11 +32,11 @@ async function buscarPorId(id) {
 async function buscarPorPalavra(palavra) {
   const result = await pool.query(`
     SELECT *
-    FROM BUSCA
+    FROM "BUSCA"
     WHERE
-      titulo ILIKE $1 OR
-      enunciado ILIKE $1 OR
-      palavra_chave ILIKE $1
+      nome_q ILIKE $1 OR
+      enunciado_q ILIKE $1 OR
+      palavra_chave_q ILIKE $1
   `, [`%${palavra}%`]);
 
   return result.rows;
@@ -48,7 +48,7 @@ async function buscarPorPalavra(palavra) {
 async function buscarPorVestibular(vestibular) {
   const result = await pool.query(`
     SELECT *
-    FROM BUSCA
+    FROM "BUSCA"
     WHERE vestibular ILIKE $1
     ORDER BY ano DESC
   `, [`%${vestibular}%`]);
@@ -62,7 +62,7 @@ async function buscarPorVestibular(vestibular) {
 async function buscarPorAno(ano) {
   const result = await pool.query(`
     SELECT *
-    FROM BUSCA
+    FROM "BUSCA"
     WHERE ano = $1
   `, [ano]);
 
@@ -75,8 +75,8 @@ async function buscarPorAno(ano) {
 async function buscarPorDificuldade(dificuldade) {
   const result = await pool.query(`
     SELECT *
-    FROM BUSCA
-    WHERE dificuldade ILIKE $1
+    FROM "BUSCA"
+    WHERE nome_d ILIKE $1
   `, [`%${dificuldade}%`]);
 
   return result.rows;
@@ -88,10 +88,10 @@ async function buscarPorDificuldade(dificuldade) {
 async function listarTopicos() {
   const result = await pool.query(`
     SELECT
-      COALESCE(NULLIF(topico, ''), NULLIF(nome_t, ''), palavra_chave) AS nome_t,
+      COALESCE(NULLIF(nome_t, ''), NULLIF(palavra_chave_q, '')) AS nome_t,
       COUNT(*) AS total
-    FROM BUSCA
-    GROUP BY COALESCE(NULLIF(topico, ''), NULLIF(nome_t, ''), palavra_chave)
+    FROM "BUSCA"
+    GROUP BY COALESCE(NULLIF(nome_t, ''), NULLIF(palavra_chave_q, ''))
     ORDER BY COUNT(*) DESC, nome_t
   `);
 
@@ -104,9 +104,9 @@ async function listarTopicos() {
 async function buscarPorTopico(topico) {
   const result = await pool.query(`
     SELECT *
-    FROM BUSCA
-    WHERE COALESCE(NULLIF(topico, ''), NULLIF(nome_t, ''), palavra_chave) ILIKE $1
-    ORDER BY ano DESC, id_questao
+    FROM "BUSCA"
+    WHERE COALESCE(NULLIF(nome_t, ''), NULLIF(palavra_chave_q, '')) ILIKE $1
+    ORDER BY ano DESC, id_q
   `, [`%${topico}%`]);
 
   return result.rows;
