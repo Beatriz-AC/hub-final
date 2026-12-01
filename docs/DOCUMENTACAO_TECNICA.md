@@ -12,18 +12,19 @@
 
 ## 2. Modelagem de dados
 
-A API consulta `public.busca`; os campos retornados são adaptados para os nomes usados pelo app:
+A API consulta `questoes` com `vestibular`, `topicos` e `dificuldade` por `JOIN`; a view `BUSCA` é opcional. Os campos são adaptados para os nomes usados pelo app:
 
-| Campo (API)     | Coluna em `public.busca` | Descrição              |
+| Campo (API)     | Coluna de origem         | Descrição              |
 |-----------------|--------------------------|------------------------|
-| id_q            | id_questao               | PK                     |
-| nome_q          | titulo                   | Título                 |
-| enunciado_q     | enunciado                | Enunciado              |
-| palavra_chave_q | palavra_chave            | Palavras-chave         |
-| nome_t          | nome_t                   | Tópico                 |
-| nome_d          | dificuldade              | Nível                  |
-| ano             | ano                      | Ano da prova           |
-| vestibular      | vestibular               | Nome do vestibular     |
+| id_q            | questoes.id_q            | PK                     |
+| nome_q          | questoes.nome_q          | Título                 |
+| enunciado_q     | questoes.enunciado_q     | Enunciado              |
+| palavra_chave_q | questoes.palavra_chave_q | Palavras-chave         |
+| caminho         | questoes.caminho         | Imagem da questão      |
+| nome_t          | topicos.nome_t           | Tópico                 |
+| nome_d          | dificuldade.nome_d       | Nível                  |
+| ano             | vestibular.ano_v         | Ano da prova           |
+| vestibular      | vestibular.nome_v        | Nome do vestibular     |
 
 Recomenda-se PRIMARY KEY, índices em vestibular/ano e CHECK no ano. RLS opcional; controle principal via API.
 

@@ -34,20 +34,28 @@ CREATE TABLE IF NOT EXISTS questoes (
   idd INTEGER REFERENCES dificuldade (id_d)
 );
 
+CREATE TABLE IF NOT EXISTS respostas (
+  id_r SERIAL PRIMARY KEY,
+  resp_texto_r VARCHAR(600),
+  comentario_prof_r VARCHAR(600),
+  idq_r INTEGER REFERENCES questoes (id_q)
+);
+
+-- Optional compatibility view. The API queries the base tables directly.
 CREATE OR REPLACE VIEW busca AS
 SELECT
   q.id_q AS id_questao,
   q.nome_q AS titulo,
   q.enunciado_q AS enunciado,
   q.palavra_chave_q AS palavra_chave,
+  v.nome_v AS vestibular,
+  v.ano_v AS ano,
+  d.id_d AS id_dificuldade,
+  d.nome_d AS dificuldade,
   q.caminho,
   q.data_q,
   t.nome_t,
-  t.id_t,
-  v.nome_v AS vestibular,
-  v.ano_v AS ano,
-  d.nome_d AS dificuldade,
-  d.id_d AS id_dificuldade
+  t.id_t
 FROM questoes q
 JOIN vestibular v ON q.idv = v.id_v
 JOIN topicos t ON q.idt = t.id_t

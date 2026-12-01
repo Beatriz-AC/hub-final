@@ -1,15 +1,23 @@
 const pool = require('../Config/database');
 const BUSCA_SELECT = `
-  id_questao AS id_q,
-  titulo AS nome_q,
-  enunciado AS enunciado_q,
-  palavra_chave AS palavra_chave_q,
-  caminho,
-  data_q,
-  nome_t,
-  dificuldade AS nome_d,
-  ano,
-  vestibular
+  q.id_q,
+  q.nome_q,
+  q.enunciado_q,
+  q.palavra_chave_q,
+  q.caminho,
+  q.data_q,
+  t.nome_t,
+  v.nome_v AS vestibular,
+  v.ano_v AS ano,
+  d.nome_d,
+  d.nome_d AS dificuldade,
+  d.id_d AS id_dificuldade
+`;
+const BUSCA_FROM = `
+  FROM public.questoes q
+  INNER JOIN public.vestibular v ON q.idv = v.id_v
+  INNER JOIN public.topicos t ON q.idt = t.id_t
+  INNER JOIN public.dificuldade d ON q.idd = d.id_d
 `;
 
 // ========================================
@@ -18,8 +26,8 @@ const BUSCA_SELECT = `
 async function listarTodos() {
   const result = await pool.query(`
     SELECT ${BUSCA_SELECT}
-    FROM busca
-    ORDER BY ano DESC, id_questao
+    ${BUSCA_FROM}
+    ORDER BY v.ano_v DESC, q.id_q
   `);
 
   return result.rows;
@@ -31,8 +39,8 @@ async function listarTodos() {
 async function buscarPorId(id) {
   const result = await pool.query(`
     SELECT ${BUSCA_SELECT}
-    FROM busca
-    WHERE id_questao = $1
+    ${BUSCA_FROM}
+    WHERE q.id_q = $1
   `, [id]);
 
   return result.rows[0];
@@ -44,11 +52,11 @@ async function buscarPorId(id) {
 async function buscarPorPalavra(palavra) {
   const result = await pool.query(`
     SELECT ${BUSCA_SELECT}
-    FROM busca
+    ${BUSCA_FROM}
     WHERE
-      titulo ILIKE $1 OR
-      enunciado ILIKE $1 OR
-      palavra_chave ILIKE $1
+      q.nome_q ILIKE $1 OR
+      q.enunciado_q ILIKE $1 OR
+      q.palavra_chave_q ILIKE $1
   `, [`%${palavra}%`]);
 
   return result.rows;
@@ -60,9 +68,9 @@ async function buscarPorPalavra(palavra) {
 async function buscarPorVestibular(vestibular) {
   const result = await pool.query(`
     SELECT ${BUSCA_SELECT}
-    FROM busca
-    WHERE vestibular ILIKE $1
-    ORDER BY ano DESC
+    ${BUSCA_FROM}
+    WHERE v.nome_v ILIKE $1
+    ORDER BY v.ano_v DESC
   `, [`%${vestibular}%`]);
 
   return result.rows;
@@ -74,8 +82,8 @@ async function buscarPorVestibular(vestibular) {
 async function buscarPorAno(ano) {
   const result = await pool.query(`
     SELECT ${BUSCA_SELECT}
-    FROM busca
-    WHERE ano = $1
+    ${BUSCA_FROM}
+    WHERE v.ano_v = $1
   `, [ano]);
 
   return result.rows;
@@ -87,8 +95,8 @@ async function buscarPorAno(ano) {
 async function buscarPorDificuldade(dificuldade) {
   const result = await pool.query(`
     SELECT ${BUSCA_SELECT}
-    FROM busca
-    WHERE dificuldade ILIKE $1
+    ${BUSCA_FROM}
+    WHERE d.nome_d ILIKE $1
   `, [`%${dificuldade}%`]);
 
   return result.rows;
@@ -100,10 +108,11 @@ async function buscarPorDificuldade(dificuldade) {
 async function listarTopicos() {
   const result = await pool.query(`
     SELECT
-      COALESCE(NULLIF(nome_t, ''), NULLIF(palavra_chave, '')) AS nome_t,
+      COALESCE(NULLIF(t.nome_t, ''), NULLIF(q.palavra_chave_q, '')) AS nome_t,
       COUNT(*) AS total
-    FROM busca
-    GROUP BY COALESCE(NULLIF(nome_t, ''), NULLIF(palavra_chave, ''))
+    FROM public.questoes q
+    INNER JOIN public.topicos t ON q.idt = t.id_t
+    GROUP BY COALESCE(NULLIF(t.nome_t, ''), NULLIF(q.palavra_chave_q, ''))
     ORDER BY COUNT(*) DESC, nome_t
   `);
 
@@ -116,9 +125,9 @@ async function listarTopicos() {
 async function buscarPorTopico(topico) {
   const result = await pool.query(`
     SELECT ${BUSCA_SELECT}
-    FROM busca
-    WHERE COALESCE(NULLIF(nome_t, ''), NULLIF(palavra_chave, '')) ILIKE $1
-    ORDER BY ano DESC, id_questao
+    ${BUSCA_FROM}
+    WHERE t.nome_t ILIKE $1 OR q.palavra_chave_q ILIKE $1
+    ORDER BY v.ano_v DESC, q.id_q
   `, [`%${topico}%`]);
 
   return result.rows;
