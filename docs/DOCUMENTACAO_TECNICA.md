@@ -12,16 +12,16 @@
 
 ## 2. Modelagem de dados
 
-A API consome a view/tabela de questões (campos mapeados no controller):
+A API consulta `public.busca`; os campos retornados são adaptados para os nomes usados pelo app:
 
-| Campo (API)     | Origem possível          | Descrição              |
+| Campo (API)     | Coluna em `public.busca` | Descrição              |
 |-----------------|--------------------------|------------------------|
-| id_q            | id_q / id_questao        | PK                     |
-| nome_q          | nome_q / titulo          | Título                 |
-| enunciado_q     | enunciado_q / enunciado  | Enunciado              |
-| palavra_chave_q | palavra_chave_q / ...    | Palavras-chave         |
-| topico / nome_t | topico / nome_t          | Tópico                 |
-| dificuldade     | dificuldade / nome_d     | Nível                  |
+| id_q            | id_questao               | PK                     |
+| nome_q          | titulo                   | Título                 |
+| enunciado_q     | enunciado                | Enunciado              |
+| palavra_chave_q | palavra_chave            | Palavras-chave         |
+| nome_t          | nome_t                   | Tópico                 |
+| nome_d          | dificuldade              | Nível                  |
 | ano             | ano                      | Ano da prova           |
 | vestibular      | vestibular               | Nome do vestibular     |
 

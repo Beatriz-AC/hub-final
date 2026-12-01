@@ -1,29 +1,54 @@
--- Execute no SQL Editor do Supabase
--- Ajuste nomes de colunas conforme seu schema real
+-- Schema used by the API. Existing tables are preserved by IF NOT EXISTS.
 
-CREATE TABLE IF NOT EXISTS questoes (
-  id_questao    SERIAL PRIMARY KEY,
-  titulo        TEXT NOT NULL,
-  enunciado     TEXT,
-  vestibular    VARCHAR(100),
-  ano           INTEGER CHECK (ano >= 1990 AND ano <= 2030),
-  palavra_chave TEXT,
-  topico        VARCHAR(100),
-  dificuldade   VARCHAR(50)
+CREATE TABLE IF NOT EXISTS materia (
+  id_materia SERIAL PRIMARY KEY,
+  nome_materia VARCHAR
 );
 
-CREATE INDEX IF NOT EXISTS idx_questoes_vestibular ON questoes (vestibular);
-CREATE INDEX IF NOT EXISTS idx_questoes_ano ON questoes (ano);
+CREATE TABLE IF NOT EXISTS topicos (
+  id_t SERIAL PRIMARY KEY,
+  nome_t VARCHAR,
+  id_materia INTEGER REFERENCES materia (id_materia)
+);
 
--- View opcional de compatibilidade para consultas legadas.
-CREATE OR REPLACE VIEW "BUSCA" AS
-  SELECT
-    id_questao AS id_q,
-    titulo AS nome_q,
-    enunciado AS enunciado_q,
-    palavra_chave AS palavra_chave_q,
-    topico AS nome_t,
-    dificuldade AS nome_d,
-    ano,
-    vestibular
-  FROM questoes;
+CREATE TABLE IF NOT EXISTS dificuldade (
+  id_d SERIAL PRIMARY KEY,
+  nome_d VARCHAR
+);
+
+CREATE TABLE IF NOT EXISTS vestibular (
+  id_v SERIAL PRIMARY KEY,
+  nome_v VARCHAR,
+  ano_v INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS questoes (
+  id_q SERIAL PRIMARY KEY,
+  nome_q VARCHAR,
+  enunciado_q VARCHAR,
+  palavra_chave_q VARCHAR,
+  caminho VARCHAR,
+  data_q DATE,
+  idt INTEGER REFERENCES topicos (id_t),
+  idv INTEGER REFERENCES vestibular (id_v),
+  idd INTEGER REFERENCES dificuldade (id_d)
+);
+
+CREATE OR REPLACE VIEW busca AS
+SELECT
+  q.id_q AS id_questao,
+  q.nome_q AS titulo,
+  q.enunciado_q AS enunciado,
+  q.palavra_chave_q AS palavra_chave,
+  q.caminho,
+  q.data_q,
+  t.nome_t,
+  t.id_t,
+  v.nome_v AS vestibular,
+  v.ano_v AS ano,
+  d.nome_d AS dificuldade,
+  d.id_d AS id_dificuldade
+FROM questoes q
+JOIN vestibular v ON q.idv = v.id_v
+JOIN topicos t ON q.idt = t.id_t
+JOIN dificuldade d ON q.idd = d.id_d;

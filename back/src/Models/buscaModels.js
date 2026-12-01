@@ -1,10 +1,12 @@
 const pool = require('../Config/database');
-const QUESTOES_SELECT = `
+const BUSCA_SELECT = `
   id_questao AS id_q,
   titulo AS nome_q,
   enunciado AS enunciado_q,
   palavra_chave AS palavra_chave_q,
-  topico AS nome_t,
+  caminho,
+  data_q,
+  nome_t,
   dificuldade AS nome_d,
   ano,
   vestibular
@@ -15,8 +17,8 @@ const QUESTOES_SELECT = `
 // ========================================
 async function listarTodos() {
   const result = await pool.query(`
-    SELECT ${QUESTOES_SELECT}
-    FROM questoes
+    SELECT ${BUSCA_SELECT}
+    FROM busca
     ORDER BY ano DESC, id_questao
   `);
 
@@ -28,8 +30,8 @@ async function listarTodos() {
 // ========================================
 async function buscarPorId(id) {
   const result = await pool.query(`
-    SELECT ${QUESTOES_SELECT}
-    FROM questoes
+    SELECT ${BUSCA_SELECT}
+    FROM busca
     WHERE id_questao = $1
   `, [id]);
 
@@ -41,8 +43,8 @@ async function buscarPorId(id) {
 // ========================================
 async function buscarPorPalavra(palavra) {
   const result = await pool.query(`
-    SELECT ${QUESTOES_SELECT}
-    FROM questoes
+    SELECT ${BUSCA_SELECT}
+    FROM busca
     WHERE
       titulo ILIKE $1 OR
       enunciado ILIKE $1 OR
@@ -57,8 +59,8 @@ async function buscarPorPalavra(palavra) {
 // ========================================
 async function buscarPorVestibular(vestibular) {
   const result = await pool.query(`
-    SELECT ${QUESTOES_SELECT}
-    FROM questoes
+    SELECT ${BUSCA_SELECT}
+    FROM busca
     WHERE vestibular ILIKE $1
     ORDER BY ano DESC
   `, [`%${vestibular}%`]);
@@ -71,8 +73,8 @@ async function buscarPorVestibular(vestibular) {
 // ========================================
 async function buscarPorAno(ano) {
   const result = await pool.query(`
-    SELECT ${QUESTOES_SELECT}
-    FROM questoes
+    SELECT ${BUSCA_SELECT}
+    FROM busca
     WHERE ano = $1
   `, [ano]);
 
@@ -84,8 +86,8 @@ async function buscarPorAno(ano) {
 // ========================================
 async function buscarPorDificuldade(dificuldade) {
   const result = await pool.query(`
-    SELECT ${QUESTOES_SELECT}
-    FROM questoes
+    SELECT ${BUSCA_SELECT}
+    FROM busca
     WHERE dificuldade ILIKE $1
   `, [`%${dificuldade}%`]);
 
@@ -98,10 +100,10 @@ async function buscarPorDificuldade(dificuldade) {
 async function listarTopicos() {
   const result = await pool.query(`
     SELECT
-      COALESCE(NULLIF(topico, ''), NULLIF(palavra_chave, '')) AS nome_t,
+      COALESCE(NULLIF(nome_t, ''), NULLIF(palavra_chave, '')) AS nome_t,
       COUNT(*) AS total
-    FROM questoes
-    GROUP BY COALESCE(NULLIF(topico, ''), NULLIF(palavra_chave, ''))
+    FROM busca
+    GROUP BY COALESCE(NULLIF(nome_t, ''), NULLIF(palavra_chave, ''))
     ORDER BY COUNT(*) DESC, nome_t
   `);
 
@@ -113,9 +115,9 @@ async function listarTopicos() {
 // ========================================
 async function buscarPorTopico(topico) {
   const result = await pool.query(`
-    SELECT ${QUESTOES_SELECT}
-    FROM questoes
-    WHERE COALESCE(NULLIF(topico, ''), NULLIF(palavra_chave, '')) ILIKE $1
+    SELECT ${BUSCA_SELECT}
+    FROM busca
+    WHERE COALESCE(NULLIF(nome_t, ''), NULLIF(palavra_chave, '')) ILIKE $1
     ORDER BY ano DESC, id_questao
   `, [`%${topico}%`]);
 
