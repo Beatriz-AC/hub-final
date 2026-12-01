@@ -19,7 +19,7 @@ async function listarTodos() {
 async function buscarPorId(id) {
   const result = await pool.query(`
     SELECT *
-    FROM "BUSCA"
+    FROM BUSCA
     WHERE id_q = $1
   `, [id]);
 

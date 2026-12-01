@@ -8,6 +8,6 @@
     "splash": { "resizeMode": "contain", "backgroundColor": "#0f172a" },
     "ios": { "supportsTablet": true, "bundleIdentifier": "com.suricateam.moleculas" },
     "android": { "package": "com.suricateam.moleculas" },
-    "extra": { "apiUrl": "https://SEU-DOMINIO.com.br" }
+    "extra": { "apiUrl": "https://hub-final.onrender.com" }
   }
 }

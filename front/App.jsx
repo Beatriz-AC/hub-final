@@ -45,7 +45,7 @@ function App() {
       }
 
       try {
-        const response = await fetch('/auth/validate', {
+        const response = await fetch('https://hub-final.onrender.com/auth/validate', {
           headers: {
             Authorization: `Bearer ${token}`,
           },

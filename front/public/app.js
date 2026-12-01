@@ -28,7 +28,7 @@ async function handleLogin(event) {
   }
 
   try {
-    const response = await fetch('/auth/login', {
+    const response = await fetch('https://hub-final.onrender.com/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password })

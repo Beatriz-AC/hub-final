@@ -7,8 +7,8 @@ export default defineConfig({
     host: 'localhost',
     port: 5173,
     proxy: {
-      '/auth': 'http://localhost:3000',
-      '/busca': 'http://localhost:3000',
+      '/auth': 'https://hub-final.onrender.com',
+      '/busca': 'https://hub-final.onrender.com',
     },
   },
 })

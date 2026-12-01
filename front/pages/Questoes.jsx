@@ -167,7 +167,7 @@ function Questoes() {
 
   async function carregarQuestoes() {
     try {
-      const response = await fetch('/busca', {
+      const response = await fetch('https://hub-final.onrender.com/busca', {
         headers: getAuthHeaders(),
       })
 
@@ -219,7 +219,7 @@ function Questoes() {
 
   async function buscarPorDificuldade(dificuldade) {
     try {
-      const response = await fetch(`/busca/dificuldade/${encodeURIComponent(dificuldade)}`, {
+      const response = await fetch(`https://hub-final.onrender.com/busca/dificuldade/${encodeURIComponent(dificuldade)}`, {
         headers: getAuthHeaders(),
       })
 
@@ -285,7 +285,7 @@ function Questoes() {
     }
 
     if (searchType === 'ano') {
-      const response = await fetch(`/busca/ano/${encodeURIComponent(termo)}`, {
+      const response = await fetch(`https://hub-final.onrender.com/busca/ano/${encodeURIComponent(termo)}`, {
         headers: getAuthHeaders(),
       })
 
@@ -310,7 +310,7 @@ function Questoes() {
     }
 
     if (searchType === 'vestibular') {
-      const response = await fetch(`/busca/vestibular/${encodeURIComponent(termo)}`, {
+      const response = await fetch(`https://hub-final.onrender.com/busca/vestibular/${encodeURIComponent(termo)}`, {
         headers: getAuthHeaders(),
       })
 
@@ -370,7 +370,7 @@ function Questoes() {
     }
 
     try {
-      const response = await fetch(`/busca/resposta/${getId(questaoAtual)}`, {
+      const response = await fetch(`https://hub-final.onrender.com/busca/resposta/${getId(questaoAtual)}`, {
         headers: getAuthHeaders(),
       })
 

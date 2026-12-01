@@ -1,8 +1,4 @@
-/**
- * TROQUE pela URL do seu domínio personalizado (Entrega 2)
- * Exemplo: https://moleculas.seudominio.com.br
- */
-export const API_BASE_URL = 'https://SEU-DOMINIO.com.br';
+export const API_BASE_URL = 'https://hub-final.onrender.com';
 
 export const ENDPOINTS = {
   health: `${API_BASE_URL}/health`,
