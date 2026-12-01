@@ -36,10 +36,10 @@ Recomenda-se PRIMARY KEY, índices em vestibular/ano e CHECK no ano. RLS opciona
 | POST | /auth/login | Login → token |
 | GET | /auth/validate | Valida token |
 | GET | /busca | Lista questões |
-| GET | /busca/:id | Por ID |
+| GET | /busca/id/:id | Por ID |
+| GET | /busca/palavra/:palavra | Busca por palavra-chave |
 | GET | /busca/vestibular/:vestibular | Filtro |
 | GET | /busca/ano/:ano | Filtro |
-| GET | /busca/palavra-chave/:palavra | Filtro |
 
 ## 4. Deploy
 

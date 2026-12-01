@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS questoes (
 CREATE INDEX IF NOT EXISTS idx_questoes_vestibular ON questoes (vestibular);
 CREATE INDEX IF NOT EXISTS idx_questoes_ano ON questoes (ano);
 
--- View de compatibilidade (se o código usar BUSCA ou nomes antigos)
+-- View opcional de compatibilidade para consultas legadas.
 CREATE OR REPLACE VIEW "BUSCA" AS
   SELECT
     id_questao AS id_q,

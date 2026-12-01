@@ -5,8 +5,8 @@ export const ENDPOINTS = {
   login: `${API_BASE_URL}/auth/login`,
   validar: `${API_BASE_URL}/auth/validate`,
   busca: `${API_BASE_URL}/busca`,
-  buscaPorId: (id) => `${API_BASE_URL}/busca/${id}`,
+  buscaPorId: (id) => `${API_BASE_URL}/busca/id/${encodeURIComponent(id)}`,
   buscaPorVestibular: (v) => `${API_BASE_URL}/busca/vestibular/${encodeURIComponent(v)}`,
   buscaPorAno: (ano) => `${API_BASE_URL}/busca/ano/${ano}`,
-  buscaPorPalavra: (p) => `${API_BASE_URL}/busca/palavra-chave/${encodeURIComponent(p)}`,
+  buscaPorPalavra: (p) => `${API_BASE_URL}/busca/palavra/${encodeURIComponent(p)}`,
 };

@@ -23,7 +23,14 @@ export default function BuscaScreen({ navigation }) {
     try {
       let data;
       if (tipo === 'vestibular') data = await buscarPorVestibular(termo.trim());
-      else if (tipo === 'ano') data = await buscarPorAno(parseInt(termo.trim(), 10));
+      else if (tipo === 'ano') {
+        const ano = Number(termo.trim());
+        if (!Number.isInteger(ano)) {
+          Alert.alert('Ano inválido', 'Digite um ano numérico, por exemplo 2021.');
+          return;
+        }
+        data = await buscarPorAno(ano);
+      }
       else data = await buscarPorPalavraChave(termo.trim());
       setResultados(Array.isArray(data) ? data : []);
     } catch (e) {
