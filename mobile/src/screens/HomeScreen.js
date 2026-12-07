@@ -15,6 +15,10 @@ export default function HomeScreen({ navigation }) {
         <Text style={s.cardTitle}>🔍 Buscar Questões</Text>
         <Text style={s.cardDesc}>Por vestibular, ano ou palavra-chave</Text>
       </TouchableOpacity>
+      <TouchableOpacity style={s.card} onPress={() => navigation.navigate('Sobre')}>
+        <Text style={s.cardTitle}>👥 Sobre a equipe</Text>
+        <Text style={s.cardDesc}>Conheça os criadores e a professora</Text>
+      </TouchableOpacity>
       <TouchableOpacity style={s.logout} onPress={async () => { await removerToken(); navigation.replace('Login'); }}>
         <Text style={s.logoutText}>Sair</Text>
       </TouchableOpacity>

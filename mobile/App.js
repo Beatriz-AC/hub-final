@@ -8,6 +8,7 @@ import HomeScreen from './src/screens/HomeScreen';
 import ListaQuestoesScreen from './src/screens/ListaQuestoesScreen';
 import DetalheQuestaoScreen from './src/screens/DetalheQuestaoScreen';
 import BuscaScreen from './src/screens/BuscaScreen';
+import SobreScreen from './src/screens/SobreScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -30,6 +31,7 @@ export default function App() {
           <Stack.Screen name="ListaQuestoes" component={ListaQuestoesScreen} options={{ title: 'Questões' }} />
           <Stack.Screen name="DetalheQuestao" component={DetalheQuestaoScreen} options={{ title: 'Detalhe' }} />
           <Stack.Screen name="Busca" component={BuscaScreen} options={{ title: 'Buscar' }} />
+          <Stack.Screen name="Sobre" component={SobreScreen} options={{ title: 'Sobre' }} />
         </Stack.Navigator>
       </NavigationContainer>
     </SafeAreaProvider>

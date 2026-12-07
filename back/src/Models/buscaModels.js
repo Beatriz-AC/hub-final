@@ -27,7 +27,7 @@ async function listarTodos() {
   const result = await pool.query(`
     SELECT ${BUSCA_SELECT}
     ${BUSCA_FROM}
-    ORDER BY v.ano_v DESC, q.id_q
+    ORDER BY q.id_q ASC
   `);
 
   return result.rows;
@@ -57,6 +57,7 @@ async function buscarPorPalavra(palavra) {
       q.nome_q ILIKE $1 OR
       q.enunciado_q ILIKE $1 OR
       q.palavra_chave_q ILIKE $1
+    ORDER BY q.id_q ASC
   `, [`%${palavra}%`]);
 
   return result.rows;
@@ -70,7 +71,7 @@ async function buscarPorVestibular(vestibular) {
     SELECT ${BUSCA_SELECT}
     ${BUSCA_FROM}
     WHERE v.nome_v ILIKE $1
-    ORDER BY v.ano_v DESC
+    ORDER BY q.id_q ASC
   `, [`%${vestibular}%`]);
 
   return result.rows;
@@ -84,6 +85,7 @@ async function buscarPorAno(ano) {
     SELECT ${BUSCA_SELECT}
     ${BUSCA_FROM}
     WHERE v.ano_v = $1
+    ORDER BY q.id_q ASC
   `, [ano]);
 
   return result.rows;
@@ -97,6 +99,7 @@ async function buscarPorDificuldade(dificuldade) {
     SELECT ${BUSCA_SELECT}
     ${BUSCA_FROM}
     WHERE d.nome_d ILIKE $1
+    ORDER BY q.id_q ASC
   `, [`%${dificuldade}%`]);
 
   return result.rows;
@@ -127,7 +130,7 @@ async function buscarPorTopico(topico) {
     SELECT ${BUSCA_SELECT}
     ${BUSCA_FROM}
     WHERE t.nome_t ILIKE $1 OR q.palavra_chave_q ILIKE $1
-    ORDER BY v.ano_v DESC, q.id_q
+    ORDER BY q.id_q ASC
   `, [`%${topico}%`]);
 
   return result.rows;

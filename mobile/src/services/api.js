@@ -52,3 +52,6 @@ export async function buscarPorAno(ano) {
 export async function buscarPorPalavraChave(p) {
   return request(ENDPOINTS.buscaPorPalavra(p));
 }
+export async function buscarResposta(id) {
+  return request(ENDPOINTS.buscaResposta(id));
+}

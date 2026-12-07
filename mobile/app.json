@@ -5,9 +5,26 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "splash": { "resizeMode": "contain", "backgroundColor": "#0f172a" },
-    "ios": { "supportsTablet": true, "bundleIdentifier": "com.suricateam.moleculas" },
-    "android": { "package": "com.suricateam.moleculas" },
-    "extra": { "apiUrl": "https://hub-final.onrender.com" }
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#0f172a"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.suricateam.moleculas"
+    },
+    "android": {
+      "package": "com.suricateam.moleculas"
+    },
+    "extra": {
+      "apiUrl": "https://hub-final.onrender.com",
+      "eas": {
+        "projectId": "d3484166-41f8-4bd4-82d9-9ce01d428f4f"
+      }
+    },
+    "owner": "tavin007",
+    "plugins": [
+      "expo-asset"
+    ]
   }
 }

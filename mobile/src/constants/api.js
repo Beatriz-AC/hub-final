@@ -9,4 +9,5 @@ export const ENDPOINTS = {
   buscaPorVestibular: (v) => `${API_BASE_URL}/busca/vestibular/${encodeURIComponent(v)}`,
   buscaPorAno: (ano) => `${API_BASE_URL}/busca/ano/${ano}`,
   buscaPorPalavra: (p) => `${API_BASE_URL}/busca/palavra/${encodeURIComponent(p)}`,
+  buscaResposta: (id) => `${API_BASE_URL}/busca/resposta/${encodeURIComponent(id)}`,
 };
