@@ -9,7 +9,7 @@ export default function HomeScreen({ navigation }) {
       {/* Cabeçalho de boas-vindas da área autenticada. */}
       <Text style={s.welcome}>Bem-vindo ao Hub do Conhecimento</Text>
       <Text style={s.desc}>Questões de Química para vestibular</Text>
-      {/* Navega para a listagem completa das questões. */}
+      {/* Navega para a listagem completa das questões.  */}
       <TouchableOpacity style={s.card} onPress={() => navigation.navigate('ListaQuestoes')}>
         <Text style={s.cardTitle}>📋 Todas as Questões</Text>
         <Text style={s.cardDesc}>Listagem completa</Text>
