@@ -1,3 +1,4 @@
+// Separa o texto do enunciado das alternativas marcadas com letras.
 function parseAlternatives(enunciado) {
   const prompt = [];
   const options = [];
@@ -25,6 +26,7 @@ function parseAlternatives(enunciado) {
   return { prompt: prompt.join('\n').trim(), options };
 }
 
+// Identifica uma alternativa única ou todas as alternativas corretas.
 function getCorrectLetters(answerText, options) {
   const answer = String(answerText || '').trim();
   if (/^(todas as alternat(?:ivas|ives)|all alternatives)\b/i.test(answer)) {
@@ -35,6 +37,7 @@ function getCorrectLetters(answerText, options) {
   return match ? [match[1].toUpperCase()] : [];
 }
 
+// Remove acentos e caracteres especiais para comparar respostas numéricas ou textuais.
 function normalizeTextAnswer(value) {
   return String(value || '')
     .normalize('NFD')
@@ -45,6 +48,7 @@ function normalizeTextAnswer(value) {
     .replace(/\.+$/g, '');
 }
 
+// Compara respostas curtas, permitindo unidade e diferença de formatação decimal.
 function isTextAnswerCorrect(userAnswer, correctAnswer) {
   const user = normalizeTextAnswer(userAnswer);
   const correct = normalizeTextAnswer(correctAnswer);
@@ -61,6 +65,7 @@ function isTextAnswerCorrect(userAnswer, correctAnswer) {
   return userParts[2] === correctParts[2] || !userParts[2] || !correctParts[2];
 }
 
+// Exporta os utilitários compartilhados pela tela de detalhe.
 module.exports = {
   getCorrectLetters,
   isTextAnswerCorrect,

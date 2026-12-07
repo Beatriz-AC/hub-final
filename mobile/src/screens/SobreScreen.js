@@ -1,6 +1,7 @@
 import React from 'react';
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+// Informações dos integrantes responsáveis pelo aplicativo.
 const criadores = [
   { nome: 'Beatriz Almeida Conceição', foto: require('../../assets/about/beatriz.jpeg') },
   { nome: 'Lucas Octavio da Silva Castilho', foto: require('../../assets/about/lucas.jpg') },
@@ -9,13 +10,16 @@ const criadores = [
   { nome: 'Otávio Grapeia Gesualdo', foto: require('../../assets/about/otavio.jpg') },
 ];
 
+// Informações da professora vinculada ao projeto.
 const professores = [
   { nome: 'Flavienne', foto: require('../../assets/about/flavienne.jpeg') },
 ];
 
+// Exibe a foto e o nome de uma pessoa em um cartão.
 function PessoaCard({ pessoa }) {
   return (
     <View style={styles.card}>
+      {/* Foto circular com nome utilizado como rótulo de acessibilidade. */}
       <Image source={pessoa.foto} style={styles.foto} resizeMode="cover" accessibilityLabel={pessoa.nome} />
       <Text style={styles.nome}>{pessoa.nome}</Text>
     </View>

@@ -1,5 +1,7 @@
+// Endereço base da API utilizada pelo aplicativo móvel.
 export const API_BASE_URL = 'https://hub-final.onrender.com';
 
+// Centraliza os caminhos de autenticação e consulta da API.
 export const ENDPOINTS = {
   health: `${API_BASE_URL}/health`,
   login: `${API_BASE_URL}/auth/login`,
